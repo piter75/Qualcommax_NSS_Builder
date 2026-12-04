@@ -29,3 +29,9 @@ CONFIG_TARGET_DEVICE_qualcommax_ipq807x_DEVICE_netgear_rbr850=y
 CONFIG_TARGET_DEVICE_qualcommax_ipq807x_DEVICE_netgear_rbs850=y
 CONFIG_TARGET_DEVICE_qualcommax_ipq807x_DEVICE_netgear_rbre960=y
 CONFIG_TARGET_DEVICE_qualcommax_ipq807x_DEVICE_netgear_rbse960=y
+
+# Shared applications; configuration decides whether their services start.
+CONFIG_PACKAGE_adguardhome=y
+CONFIG_PACKAGE_pingcheck=y
+CONFIG_PACKAGE_pingcheck-ledtrig=y
+CONFIG_PACKAGE_iputils-arping=y

@@ -43,6 +43,13 @@ command -v git >/dev/null || log::die "git is required"
 # Resolve a ref to a commit SHA via the remote.
 resolve_sha() {
   local repo="$1" ref="$2" sha
+  if [[ "$ref" =~ ^[0-9a-f]{40}$ ]]; then
+    # ls-remote lists refs, not arbitrary commits. Validate explicit pins too.
+    sha="$(gh api "repos/$repo/commits/$ref" --jq .sha)"
+    [[ "$sha" == "$ref" ]] || log::die "could not validate $repo@$ref"
+    printf '%s\n' "$sha"
+    return
+  fi
   sha="$(git ls-remote "https://github.com/$repo" "$ref" | awk 'NR==1{print $1}')"
   [[ -n "$sha" ]] || log::die "could not resolve $repo@$ref"
   printf '%s\n' "$sha"

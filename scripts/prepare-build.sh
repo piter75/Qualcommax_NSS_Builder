@@ -79,8 +79,11 @@ log::info "Updating + installing all feeds"
 #     (patches/feeds/<variant>/<feed>/*.patch, paths relative to the feed
 #     root), so a patch rides only the flavour it is for.
 shopt -s nullglob
+declare -A patched_feeds=()
 for p in "$BUILDER_REPO/patches/feeds/$VARIANT"/*/*.patch; do
-  feed="feeds/$(basename "$(dirname "$p")")"
+  feed_name="$(basename "$(dirname "$p")")"
+  feed="feeds/$feed_name"
+  patched_feeds["$feed_name"]=1
   if patch -p1 -d "$feed" --dry-run --forward <"$p" >/dev/null 2>&1; then
     log::info "Patching $feed with $(basename "$p")"
     patch -p1 -d "$feed" --forward <"$p"
@@ -91,6 +94,13 @@ for p in "$BUILDER_REPO/patches/feeds/$VARIANT"/*/*.patch; do
   fi
 done
 shopt -u nullglob
+
+# Patches may add packages. Refresh metadata without fetching newer sources,
+# then register their normal feed links before Kconfig resolves the selection.
+for feed_name in "${!patched_feeds[@]}"; do
+  ./scripts/feeds update -i "$feed_name"
+  ./scripts/feeds install -a -p "$feed_name"
+done
 
 # 2. Assemble .config from the common + device configs, then resolve.
 log::info "Assembling .config from ${CONFIGS[*]#"$BUILDER_REPO"/}"

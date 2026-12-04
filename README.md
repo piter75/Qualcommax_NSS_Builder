@@ -52,11 +52,11 @@ Orbi boards. It is one permanent prerelease whose assets and notes are
 replaced in place, so the link keeps working. These are for testing the
 offload, not a router build.
 
-These are **sysupgrade images only** — there is no factory image. You must
-already be running OpenWrt on the device; if you are on stock vendor firmware,
-install stock OpenWrt first (your device's
-[OpenWrt device page](https://openwrt.org/toh/start) covers that), then flash
-this over it.
+Use the model's **sysupgrade.bin** for an upgrade from an existing OpenWrt
+installation. Other generated image types are retained for recovery or alternative
+installation; follow the device-specific procedure before using them.
+The downstream application selections and configuration-preservation behavior are
+documented in [Orbi alignment](docs/ORBI_ALIGNMENT.md).
 
 <details>
 <summary><b>Devices built</b> — the four Netgear Orbi devices selected by the current workflow</summary>
@@ -120,7 +120,8 @@ included desktop-router config:
 
 Toolchain and package pins live in
 [`devices/common/config`](devices/common/config), shared by every image;
-`devices/<group>/config` adds only the device list and the memory profiles.
+`devices/<group>/config` adds the device list, memory profiles and shared Orbi
+application selections.
 
 ## Enable the rest in your fork
 

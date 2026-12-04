@@ -72,3 +72,12 @@ jobs:
         run: sudo apt-get update || true; sudo apt-get install -y --no-install-recommends jq
       - name: Run tests
         run: bash scripts/tests/prune-releases.test.sh
+
+  preparation-tests:
+    name: preparation tests
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run tests
+        run: python3 scripts/tests/prepare-build.test.py
